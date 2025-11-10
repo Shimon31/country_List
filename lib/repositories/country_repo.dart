@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:country_list/models/country.dart';
 import 'package:http/http.dart' as http;
 
@@ -13,7 +15,8 @@ class CountryRepo {
       );
 
       if (response.statusCode == 200) {
-
+        final List<dynamic> jsonData = json.decode(response.body);
+        return jsonData.map((json)=> Country.fromJson(json)).toList();
       } else {
         throw Exception("Failed to Load Countries : ${response.statusCode}");
       }
